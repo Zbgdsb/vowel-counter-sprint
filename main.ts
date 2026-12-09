@@ -10,6 +10,7 @@ V[65] = V[69] = V[73] = V[79] = V[85] = 1;
 const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const name = readdirSync(inDir).find((f) => f.endsWith(".in"));
+if (!name) throw new Error("no .in file in " + inDir);
 const id = name.slice(0, -3);
 const b = readFileSync(inDir + "/" + name);
 const n = b.length;
